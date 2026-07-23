@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jack Cafe - Premium Coffee for Your Morning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f6f3;
+            --bg-accent: #2d2620;
+            --text-primary: #1a1815;
+            --text-secondary: #6b6460;
+            --accent-primary: #c97d4f;
+            --accent-secondary: #e8d5c4;
+            --border-color: #e0dcd7;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.12);
+            --shadow-lg: 0 16px 40px rgba(0,0,0,0.16);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 4rem;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: -0.5px;
+        }
+
+        nav {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: var(--accent-primary);
+            outline: none;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav a:focus::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #f3ede4 100%);
+            padding: var(--spacing-2xl) 0;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background: #b56a3d;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            outline: none;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .hero-visual {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #8b5a2b 100%);
+            border-radius: var(--radius-lg);
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::before {
+            content: '☕';
+            font-size: 8rem;
+            opacity: 0.9;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-primary);
+        }
+
+        .problem-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .problem-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .problem-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .problem-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background-image: url('https://izekesillatok.hu/wp-content/uploads/2025/03/Matcha-croissant.webp');
+            background-size: cover;
+            background-position: 50% 50%;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3));
+            border-radius: var(--radius-lg);
+            z-index: 1;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: var(--spacing-xs);
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card span {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .solution-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .solution-header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+        }
+
+        .solution-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .solution-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+            border-color: var(--accent-primary);
+        }
+
+        .solution-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .solution-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .solution-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-primary);
+        }
+
+        .product-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .product-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .product-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .product-visual {
+            background: linear-gradient(135deg, #f3ede4 0%, var(--accent-secondary) 100%);
+            border-radius: var(--radius-lg);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .product-text p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .product-features li {
+            padding: var(--spacing-sm) 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .benefits-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .benefits-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-lg);
+        }
+
+        .benefit-card {
+            background: var(--bg-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--accent-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .benefit-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .benefit-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Process Section */
+        .process-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-primary);
+        }
+
+        .process-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .process-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            position: relative;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .process-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .process-step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto var(--spacing-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .process-step h4 {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+        }
+
+        .process-step p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Interest Section */
+        #interest {
+            background: linear-gradient(135deg, var(--bg-accent) 0%, #1a1815 100%);
+            padding: var(--spacing-2xl) 0;
+            color: white;
+        }
+
+        .interest-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .interest-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .interest-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.5px;
+        }
+
+        .interest-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-lg);
+        }
+
+        form {
+            background: rgba(255,255,255,0.08);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        #byteforce-registration-form {
+            grid-column: 1;
+        }
+
+        #byteforce-update-email-form {
+            grid-column: 2;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius-sm);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: rgba(255,255,255,0.15);
+            box-shadow: 0 0 0 3px rgba(201,125,79,0.2);
+        }
+
+        .form-group input:invalid:not(:placeholder-shown) {
+            border-color: #ff6b6b;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-submit:hover {
+            background: #b56a3d;
+            transform: translateY(-1px);
+        }
+
+        .form-submit:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201,125,79,0.3);
+        }
+
+        .form-submit:active {
+            transform: translateY(0);
+        }
+
+        .form-status {
+            margin-top: var(--spacing-md);
+            padding: var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            display: none;
+            text-align: center;
+        }
+
+        .form-status.success {
+            background: rgba(76,175,80,0.2);
+            color: #90ee90;
+            display: block;
+            border: 1px solid rgba(76,175,80,0.5);
+        }
+
+        .form-status.error {
+            background: rgba(244,67,54,0.2);
+            color: #ff9999;
+            display: block;
+            border: 1px solid rgba(244,67,54,0.5);
+        }
+
+        #byteforce-update-email-form {
+            font-size: 0.9rem;
+        }
+
+        #byteforce-update-email-form .form-group label {
+            font-size: 0.85rem;
+        }
+
+        #byteforce-update-email-form .form-group input {
+            padding: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        #byteforce-update-email-form .form-submit {
+            padding: 0.7rem;
+            font-size: 0.85rem;
+        }
+
+        .form-disclaimer {
+            font-size: 0.85rem;
+            opacity: 0.75;
+            margin-top: var(--spacing-md);
+            text-align: center;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .faq-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-primary);
+            margin-bottom: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .faq-question {
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            border: none;
+            width: 100%;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .faq-question:hover {
+            background: var(--bg-secondary);
+            color: var(--accent-primary);
+        }
+
+        .faq-question:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: -2px;
+        }
+
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: var(--spacing-md);
+            transition: transform 0.3s ease;
+            color: var(--accent-primary);
+            font-size: 1.2rem;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: var(--spacing-lg);
+            max-height: 500px;
+        }
+
+        /* Future Ideas Section */
+        .future-section {
+            padding: var(--spacing-2xl) 0;
+            background: linear-gradient(135deg, var(--bg-accent) 0%, #1a1815 100%);
+            color: white;
+        }
+
+        .future-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .future-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .future-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-lg);
+        }
+
+        .future-card {
+            background: rgba(255,255,255,0.08);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .future-card:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .future-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .future-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .future-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-accent);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-left p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer-right {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover,
+        .footer-link:focus {
+            color: var(--accent-primary);
+            outline: none;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.85rem;
+            opacity: 0.6;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg-primary);
+                border-bottom: 1px solid var(--border-color);
+                padding: var(--spacing-md);
+                gap: var(--spacing-md);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero-content,
+            .product-content,
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .problem-stats,
+            .solution-grid,
+            .benefits-grid,
+            .process-steps,
+            .future-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps::before {
+                left: 50px;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                height: auto;
+            }
+
+            .process-step-number {
+                width: 80px;
+                height: 80px;
+                font-size: 1.5rem;
+            }
+
+            .product-header h2,
+            .solution-header h2,
+            .benefits-header h2,
+            .process-header h2,
+            .problem-content h2,
+            .faq-header h2 {
+                font-size: 2rem;
+            }
+
+            .hero-text h1 {
+                margin-bottom: var(--spacing-md);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+
+            .footer-right {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+
+            .hero {
+                padding: var(--spacing-xl) 0;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+                margin-bottom: var(--spacing-md);
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+            }
+
+            .stat-card,
+            .solution-card,
+            .benefit-card {
+                padding: var(--spacing-md);
+            }
+
+            .faq-question {
+                padding: var(--spacing-md);
+            }
+
+            .faq-answer {
+                padding: 0 var(--spacing-md);
+            }
+
+            .faq-item.active .faq-answer {
+                padding: var(--spacing-md);
+            }
+
+            form {
+                padding: var(--spacing-md);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        a:focus,
+        button:focus {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .solution-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .future-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: var(--spacing-sm) 0;
+            }
+
+            .interest-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .future-header h2 {
+                font-size: 1.8rem;
+            }
+
+            #byteforce-update-email-form {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Jack Cafe</div>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+                <nav id="mainNav">
+                    <a href="#solution">Why Jack Cafe</a>
+                    <a href="#product">Our Coffee</a>
+                    <a href="#process">How It Works</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#interest">Get Updates</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Superman</h1>
+                    <p>Enjoy a perfectly crafted coffee during your commute—no queues, no stress. Register to discover how Jack Cafe transforms your morning routine.</p>
+                    <div class="hero-cta">
+                        <a href="#interest" class="btn-primary">Register My Interest</a>
+                    </div>
+                </div>
+                <div class="hero-visual" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <div class="problem-content">
+                <h2>The Morning Rush Challenge</h2>
+                <p>Commuters like you deserve better than rushed coffee from crowded shops. Long queues, inconsistent quality, and wasted time shouldn't be part of your morning. You need a reliable, convenient way to get exceptional coffee without the hassle.</p>
+                <div class="problem-stats">
+                    <div class="stat-card">
+                        <strong>15–20 min</strong>
+                        <span>Average wait time at peak hours</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>7 days/week</strong>
+                        <span>Commute consistency challenge</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>Quality matters</strong>
+                        <span>Every cup counts</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section" id="solution">
+        <div class="container">
+            <div class="solution-header">
+                <h2>Our Solution</h2>
+                <p>Pre-order your coffee online and collect during your commute. Consistent quality, zero queues, maximum convenience.</p>
+            </div>
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-card-icon">📱</div>
+                    <h3>Pre-Order Ahead</h3>
+                    <p>Order your favourite coffee anytime before your commute. Your drink is prepared exactly when you need it.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-card-icon">⚡</div>
+                    <h3>Seamless Pickup</h3>
+                    <p>Quick, frictionless collection process designed for commuters. In and out in seconds.</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-card-icon">✓</div>
+                    <h3>Reliable Quality</h3>
+                    <p>Every coffee is prepared with the same care and precision. Consistency you can depend on.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="product-section" id="product">
+        <div class="container">
+            <div class="product-header">
+                <h2>Crafted for Your Commute</h2>
+            </div>
+            <div class="product-content">
+                <div class="product-visual" aria-hidden="true">🖤</div>
+                <div class="product-text">
+                    <h3>Jack Cafe Coffee</h3>
+                    <p>Responsibly sourced, expertly roasted, and perfectly brewed. Our coffee is crafted for commuters who refuse to compromise on quality, even when time is tight.</p>
+                    <ul class="product-features">
+                        <li>Single-origin and signature blends</li>
+                        <li>Customisable strength and milk options</li>
+                        <li>Fresh-roasted in small batches</li>
+                        <li>Pre-order flexibility for busy mornings</li>
+                        <li>Eco-conscious cup options</li>
+                    </ul>
+                    <p style="margin-top: var(--spacing-lg); font-size: 0.95rem; color: var(--text-secondary);">Register to receive updates about our full menu, special seasonal offerings, and pre-ordering launch details.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="benefits-header">
+                <h2>Why Commuters Love Jack Cafe</h2>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h4>⏰ Save Time Every Morning</h4>
+                    <p>No more standing in line. Collect your pre-ordered coffee in seconds and get to work or your next stop faster.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🎯 Know What You're Getting</h4>
+                    <p>Every cup is prepared consistently. You know exactly how your coffee will taste because we prepare it the same way every time.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🌍 Sustainable Choices</h4>
+                    <p>Support ethical sourcing and eco-conscious practices. Quality coffee that aligns with your values.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>📋 Transparent Process</h4>
+                    <p>See your order from pre-order through pickup. Clear communication at every step means no surprises.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" id="process">
+        <div class="container">
+            <div class="process-header">
+                <h2>How It Works</h2>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="process-step-number">1</div>
+                    <h4>Register</h4>
+                    <p>Sign up to get started and receive updates about our launch and offerings.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">2</div>
+                    <h4>Pre-Order</h4>
+                    <p>Choose your coffee and schedule pickup for your commute timing.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">3</div>
+                    <h4>We Prepare</h4>
+                    <p>Your coffee is freshly made to order with precision and care.</p>
+                </div>
+                <div class="process-step">
+                    <div class="process-step-number">4</div>
+                    <h4>Collect & Enjoy</h4>
+                    <p>Quick, seamless pickup. Your perfect coffee is ready when you are.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interest Section -->
+    <section id="interest">
+        <div class="container">
+            <div class="interest-wrapper">
+                <div class="interest-header">
+                    <h2>Stay in the Loop</h2>
+                    <p>Be the first to know when Jack Cafe launches in your area. Register your interest to receive exclusive updates, early-access details, and information about how to pre-order your first coffee.</p>
+                </div>
+                <div class="form-container">
+                    <!-- Expression of Interest Form -->
+                    <form id="byteforce-registration-form" action="" method="POST">
+                        <div class="form-group">
+                            <label for="byteforce-name">Full Name</label>
+                            <input 
+                                type="text" 
+                                id="byteforce-name" 
+                                name="name" 
+                                placeholder="Your name" 
+                                required 
+                                autocomplete="name"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="byteforce-email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="byteforce-email" 
+                                name="email" 
+                                placeholder="your@email.com" 
+                                required 
+                                autocomplete="email"
+                            >
+                        </div>
+                        <button type="submit" class="form-submit">Register My Interest</button>
+                        <div id="byteforce-registration-status" class="form-status" role="status" aria-live="polite"></div>
+                        <p class="form-disclaimer">We'll keep you updated about Jack Cafe launches and pre-ordering. No spam, just fresh updates.</p>
+                    </form>
+
+                    <!-- Update Email Form -->
+                    <form id="byteforce-update-email-form" action="" method="POST">
+                        <h4 style="margin-bottom: var(--spacing-md); font-size: 0.95rem;">Update Your Email</h4>
+                        <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: var(--spacing-md);">Already registered? Update your email address here.</p>
+                        <div class="form-group">
+                            <label for="byteforce-old-email">Previous Email</label>
+                            <input 
+                                type="email" 
+                                id="byteforce-old-email" 
+                                name="old_email" 
+                                placeholder="old@email.com" 
+                                required 
+                                autocomplete="email"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="byteforce-new-email">New Email</label>
+                            <input 
+                                type="email" 
+                                id="byteforce-new-email" 
+                                name="new_email" 
+                                placeholder="new@email.com" 
+                                required 
+                                autocomplete="email"
+                            >
+                        </div>
+                        <button type="submit" class="form-submit">Update Email</button>
+                        <div id="byteforce-update-email-status" class="form-status" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="faq-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>When will Jack Cafe launch?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Jack Cafe is currently in development. Register your interest to receive launch announcements and early-access updates for your area.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I pre-order my coffee?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Details about our pre-ordering system will be shared with registered users. We're designing a streamlined, mobile-friendly process perfect for your morning routine. Stay tuned for updates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What coffee options will be available?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We're developing a curated menu featuring single-origin and signature blends with customisable milk and strength options. Full menu details will be announced to registered users before launch.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Is Jack Cafe available near me?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We're rolling out Jack Cafe in key commute locations. Register your interest and let us know your area—we'll keep you updated about availability in your region.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What makes Jack Cafe different?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Jack Cafe combines three things commuters value: quality coffee, zero queues through pre-ordering, and a seamless, reliable experience designed specifically for your morning routine.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>Will there be a loyalty program?</span>
+                        <span class="faq-toggle">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We're exploring loyalty and rewards programs to thank our regular commuters. Register to be among the first to hear about these initiatives when they launch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Ideas Section -->
+    <section class="future-section">
+        <div class="container">
+            <div class="future-header">
+                <h2>What's Coming Next</h2>
+                <p>We're committed to evolving Jack Cafe based on what our commuter community values most.</p>
+            </div>
+            <div class="future-grid">
+                <div class="future-card">
+                    <div class="future-card-icon">🎁</div>
+                    <h4>Loyalty Rewards</h4>
+                    <p>Earn points with every pre-order and redeem them for free or discounted coffee and exclusive perks.</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-card-icon">👥</div>
+                    <h4>Community Engagement</h4>
+                    <p>Connect with fellow commuters, share coffee preferences, and help shape the future of Jack Cafe together.</p>
+                </div>
+                <div class="future-card">
+                    <div class="future-card-icon">🚀</div>
+                    <h4>Subscription Bundles</h4>
+                    <p>Convenient weekly or monthly coffee packages tailored to your commute routine, with special rates and flexibility.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2024 Jack Cafe. Crafted for commuters.</p>
+                </div>
+                <div class="footer-right">
+                    <a href="#interest" class="footer-link">Contact Us</a>
+                    <a href="#solution" class="footer-link">Learn More</a>
+                    <a href="#faq" class="footer-link">FAQ</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Committed to quality coffee and sustainable practices.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        navToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', mainNav.classList.contains('active'));
+        });
+
+        // Close mobile nav when a link is clicked
+        mainNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function() {
+                mainNav.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', function() {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            // Allow keyboard navigation
+            question.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    question.click();
+                }
+            });
+        });
+
+        // Smooth scroll for same-page links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Respect prefers-reduced-motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.style.scrollBehavior = 'auto';
+        }
+    </script>
+
+<!-- byteforce-lead-form-injected -->
+<script>
+(function () {
+  var BYTEFORCE_WEBSITE_ID   = "website-8553";
+  var BYTEFORCE_WEBSITE_NAME = "Small café business with one physical outlet and a simple on";
+  var BYTEFORCE_WEBHOOK_URL  = "https://techtravelthink.app.n8n.cloud/webhook/user-register";
+
+  function findField(form, patterns) {
+    var candidates = form.querySelectorAll('input, textarea');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      var haystack = ((el.name || '') + ' ' + (el.id || '') + ' ' + (el.type || '') + ' ' + (el.placeholder || '')).toLowerCase();
+      for (var j = 0; j < patterns.length; j++) {
+        if (haystack.indexOf(patterns[j]) !== -1) return el;
+      }
+    }
+    return null;
+  }
+
+  function showMessage(form, text, isError) {
+    var el = form.querySelector('.byteforce-form-message');
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'byteforce-form-message';
+      el.style.marginTop = '12px';
+      el.style.fontSize = '14px';
+      el.style.fontFamily = 'inherit';
+      form.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.color = isError ? '#dc2626' : '#059669';
+  }
+
+  function attach(form) {
+    if (form.dataset.byteforceBound === '1') return;
+    form.dataset.byteforceBound = '1';
+
+    var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]') || form.querySelector('button');
+    var submitting = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+
+      var emailEl = findField(form, ['email']);
+      var nameEl  = findField(form, ['name']) || form.querySelector('input[type="text"]');
+      var email   = emailEl ? emailEl.value.trim() : '';
+      var name    = nameEl ? nameEl.value.trim() : '';
+
+      if (!email) {
+        showMessage(form, 'Please enter a valid email address.', true);
+        return;
+      }
+
+      submitting = true;
+      var originalText = submitBtn ? submitBtn.textContent : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      fetch(BYTEFORCE_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action:      'register',
+          name:        name,
+          email:       email,
+          websiteId:   BYTEFORCE_WEBSITE_ID,
+          websiteName: BYTEFORCE_WEBSITE_NAME,
+          source:      window.location.origin,
+        }),
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          showMessage(form, "Thanks! We've received your submission.", false);
+          form.reset();
+        })
+        .catch(function () {
+          showMessage(form, 'Something went wrong. Please try again.', true);
+        })
+        .finally(function () {
+          submitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+          }
+        });
+    });
+  }
+
+  function init() {
+    var forms = document.querySelectorAll('form');
+    for (var i = 0; i < forms.length; i++) attach(forms[i]);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
